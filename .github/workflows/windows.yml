@@ -1,0 +1,22 @@
+name: Windows x64
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The plugin itself needs Adobe's SDK, which requires a sign-in, so only the tests run here.
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the tools the way users do
+        shell: powershell
+        run: ./scripts/install-tools.ps1
+      - name: Test
+        shell: powershell
+        run: ./scripts/build.ps1 -Engine "$env:LOCALAPPDATA\MediaTools\grab-engine.exe"

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; padding: 12px; background: #1d1d1d; color: #e6e6e6; font-family: sans-serif; font-size: 13px; overflow-y: auto; }
+  .row { display: flex; flex-direction: row; align-items: center; margin-bottom: 8px; }
+  .row > * { margin-right: 8px; }
+  #url { flex: 1; margin-right: 0; }
+  input[type=text] { color: #ffffff; background: #101010; border: 1px solid #4a4a4a; border-radius: 4px; padding: 5px; }
+  .time { width: 80px; }
+  .hidden { display: none; }
+  #note { color: #ffb4a8; margin-bottom: 8px; }
+  .job { background: #2a2a2a; border: 1px solid #3a3a3a; border-radius: 6px; padding: 9px; margin-bottom: 8px; }
+  .job.ready { border-color: #6fa8ff; cursor: grab; }
+  .title { font-weight: bold; margin-bottom: 4px; }
+  .state { color: #b8b8b8; margin-bottom: 4px; }
+  .bar { height: 4px; background: #111111; border-radius: 2px; margin-bottom: 6px; }
+  .fill { height: 4px; width: 0; background: #6fa8ff; border-radius: 2px; }
+</style>
+</head>
+<body>
+  <div class="row"><input id="url" type="text" placeholder="Ссылка на YouTube, Instagram или TikTok"></div>
+  <div class="row">
+    <select id="format">
+      <option value="premiere" selected>Premiere · до 1080p, H.264</option>
+      <option value="mp4">MP4 · максимум, H.264</option>
+      <option value="wav">Только звук · WAV</option>
+      <option value="mp3">Только звук · MP3</option>
+    </select>
+  </div>
+  <div class="row">
+    <input id="clip" type="checkbox"><label for="clip">Фрагмент</label>
+    <input id="start" class="time" type="text" value="00:00:00">
+    <input id="end" class="time" type="text" value="00:00:30">
+  </div>
+  <div class="row"><input id="convert" type="checkbox"><label for="convert">Разрешить конвертацию</label></div>
+  <div class="row"><button id="download">Скачать</button></div>
+  <div id="note"></div>
+  <div id="jobs"></div>
+  <script src="main.js"></script>
+</body>
+</html>
